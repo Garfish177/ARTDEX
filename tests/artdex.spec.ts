@@ -183,6 +183,7 @@ test('yeni service worker sürümüyle koleksiyon ve tema korunur', async ({ pag
   await expect(page.getByText('Çevrimdışı kullanıma hazır.', { exact: true })).toBeVisible({ timeout: 60_000 })
   await page.getByRole('button', { name: '#0001 Bulbasaur' }).click()
   await page.getByRole('button', { name: 'Koyu temaya geç' }).click()
+  const original = await page.evaluate(() => localStorage.getItem('artdex.collection.v1'))
   await page.evaluate(async () => {
     const registration = await navigator.serviceWorker.ready
     await navigator.serviceWorker.register(new URL('sw.js?test-update', registration.scope), { scope: registration.scope })
@@ -191,13 +192,14 @@ test('yeni service worker sürümüyle koleksiyon ve tema korunur', async ({ pag
     const registration = await navigator.serviceWorker.ready
     return registration.waiting?.scriptURL
   }), { timeout: 60_000 }).toContain('?test-update')
-  const url = page.url()
-  await page.close()
-  const reopened = await context.newPage()
+  await expect(page.getByText('Yeni sürüm hazır', { exact: true })).toBeVisible()
+  expect(new URL(await page.evaluate(() => navigator.serviceWorker.controller!.scriptURL)).search).toBe('')
   await context.setOffline(true)
-  await reopened.goto(url)
-  await expect.poll(() => reopened.evaluate(() => navigator.serviceWorker.controller?.scriptURL))
+  await page.getByRole('button', { name: 'Güncelle', exact: true }).click()
+  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller?.scriptURL))
     .toContain('?test-update')
-  await expect(reopened.getByRole('button', { name: '#0001 Bulbasaur' })).toHaveAttribute('aria-pressed', 'true')
-  await expect(reopened.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await expect(page.getByRole('button', { name: '#0001 Bulbasaur' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await expect(page.getByText('Çevrimdışı kullanıma hazır.', { exact: true })).toBeVisible()
+  expect(await page.evaluate(() => localStorage.getItem('artdex.collection.v1'))).toBe(original)
 })

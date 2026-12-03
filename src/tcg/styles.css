@@ -1,0 +1,85 @@
+#root { --app-tabs-height: calc(55px + env(safe-area-inset-bottom)); padding-bottom: var(--app-tabs-height); }
+.app-tabs {
+  position: fixed;
+  z-index: 3;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding: 4px max(12px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(12px, env(safe-area-inset-left));
+}
+.app-tabs > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 480px; margin-inline: auto; }
+.app-tabs button {
+  display: grid; justify-items: center; align-content: center; gap: 3px;
+  min-height: 49px; border: 0; border-radius: 9px; background: transparent;
+  color: var(--muted); font-size: 11px; font-weight: 700;
+}
+.app-tabs button[aria-current="page"] { color: var(--accent); background: var(--tint); }
+#root .offline-notice { bottom: calc(var(--app-tabs-height) + 10px); pointer-events: none; }
+#root .offline-notice button { pointer-events: auto; }
+main.shell.tcg-shell { padding-top: max(20px, calc(env(safe-area-inset-top) + 12px)); }
+.tcg-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.tcg-shell .action.primary svg { color: currentColor; }
+.tcg-heading h1, .tcg-panel h1 { font-size: clamp(25px, 5vw, 39px); letter-spacing: -.045em; }
+.tcg-summary { margin-top: 12px; }
+.tcg-summary .metric { min-height: 56px; }
+.tcg-disclosure summary { color: var(--text); }
+.tcg-disclosure summary::after { content: '+'; margin-left: auto; color: var(--accent); }
+.tcg-disclosure[open] summary::after { content: '−'; }
+.tcg-progress, .tcg-backup { display: grid; gap: 12px; padding: 0 14px 14px; }
+.tcg-backup { justify-items: start; }
+.tcg-backup label span { display: flex; align-items: center; gap: 5px; }
+.tcg-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tcg-confirm p { flex-basis: 100%; font-size: 13px; color: var(--muted); }
+.tcg-source { margin-top: 18px; }
+.tcg-filters, .tcg-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.tcg-filters { padding: 0 12px 12px; }
+.tcg-search { margin-top: 12px; }
+.tcg-field { min-width: 0; display: grid; align-content: start; gap: 5px; font-size: 12px; font-weight: 650; color: var(--muted); }
+.tcg-field input, .tcg-field select {
+  min-width: 0; width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 9px;
+  padding: 6px 9px; background: var(--surface); color: var(--text); font-size: 16px;
+}
+.tcg-search > span { position: relative; display: block; }
+.tcg-search svg { position: absolute; top: 14px; left: 10px; pointer-events: none; }
+.tcg-search input { padding-left: 34px; }
+.tcg-status { max-width: 420px; margin: 10px 0 12px; }
+.tcg-card { overflow: hidden; position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.tcg-card[data-owned="true"] { border-color: var(--owned-line); background: var(--owned); }
+.tcg-toggle { position: relative; display: grid; gap: 5px; text-align: left; width: 100%; border: 0; background: none; padding: 6px 6px 2px; }
+.tcg-toggle:focus-visible, .tcg-detail-link:focus-visible { outline-offset: -3px; }
+.tcg-art {
+  width: 100%; aspect-ratio: 245 / 342; display: grid; place-items: center; min-width: 0;
+  background: var(--inset); border-radius: 7px; overflow: hidden;
+}
+.tcg-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.tcg-unavailable { display: grid; justify-items: center; gap: 4px; padding: 4px; text-align: center; color: var(--muted); font-size: 11px; }
+.tcg-card-label { display: grid; gap: 1px; color: var(--muted); font-size: 11px; }
+.tcg-card-label strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--text); }
+.tcg-owned { display: flex; align-items: center; gap: 2px; position: absolute; top: 9px; right: 9px;
+  padding: 2px 5px; border-radius: 8px; background: var(--green-bg); color: var(--green); font-size: 11px; font-weight: 750; }
+.tcg-detail-link { min-height: 44px; width: 100%; padding: 0 6px; background: transparent; color: var(--accent);
+  text-align: left; border: 0; font-size: 11px; font-weight: 700; }
+.tcg-pages, .tcg-quantity { display: flex; justify-content: center; align-items: center; gap: 14px; margin-block: 14px; font-variant-numeric: tabular-nums; }
+.tcg-pages .action, .tcg-quantity .action { min-width: 44px; min-height: 44px; }
+.tcg-panel { display: grid; gap: 14px; }
+.tcg-panel > .action { justify-self: start; }
+.tcg-detail { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 420px); align-items: start; gap: 16px; }
+.tcg-detail-info dl { display: grid; gap: 8px; margin: 8px 0 0; }
+.tcg-detail-info dt { color: var(--muted); font-size: 12px; }
+.tcg-detail-info dd { margin: 0; font-size: 14px; }
+.tcg-detail-info .tcg-quantity { justify-content: flex-start; }
+.tcg-form { max-width: 820px; }
+.tcg-form > button, .tcg-form > p { grid-column: 1 / -1; }
+.tcg-muted, .tcg-error { color: var(--muted); font-size: 13px; line-height: 1.5; margin-block: 9px; }
+.tcg-error { color: var(--amber); }
+.tcg-muted > button { margin-top: 6px; }
+@media (max-width: 740px) {
+  .tcg-filters, .tcg-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tcg-detail { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+}
+@media (max-width: 375px) {
+  .tcg-detail { grid-template-columns: 1fr; }
+  .tcg-detail > .tcg-art { max-width: 210px; }
+}

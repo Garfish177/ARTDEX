@@ -1,11 +1,14 @@
-import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react'
 import {
-  Archive, Check, ChartNoAxesColumnIncreasing, ChevronDown, CircleCheck, Download,
+  Archive, BookOpen, Check, ChartNoAxesColumnIncreasing, ChevronDown, CircleCheck, Download,
   ImageOff, Layers3, Moon, Search, Sun, Upload, X,
 } from 'lucide-react'
 import { collection, parseBackup, requestPersistentStorage, total } from './collection'
 import { watchOfflineReady } from './offline'
 import pokemon from './data/pokemon.json'
+import './tcg/styles.css'
+
+const TcgCollection = lazy(() => import('./tcg/TcgCollection'))
 
 const base = import.meta.env.BASE_URL
 const artwork = (id: number) => `${base}artwork/${id}.webp`
@@ -49,6 +52,8 @@ function PokemonCard({ entry, owned, disabled, toggle }: {
 }
 
 export default function App() {
+  const [tab, setTab] = useState<'artdex' | 'tcg'>('artdex')
+  const scrollPositions = useRef({ artdex: 0, tcg: 0 })
   const [theme, setTheme] = useState(initialTheme)
   const [owned, setOwned] = useState<number[]>([])
   const [ready, setReady] = useState(false)
@@ -58,12 +63,13 @@ export default function App() {
   const [notice, setNotice] = useState<{ text: string; error?: boolean }>()
   const [offlineReady, setOfflineReady] = useState(false)
   const [offlineDismissed, setOfflineDismissed] = useState(false)
+  const [applyUpdate, setApplyUpdate] = useState<() => void>()
   const [importIds, setImportIds] = useState<number[] | null>(null)
   const file = useRef<HTMLInputElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const ownedSet = useMemo(() => new Set(owned), [owned])
 
-  useEffect(() => watchOfflineReady(setOfflineReady), [])
+  useEffect(() => watchOfflineReady(setOfflineReady, apply => setApplyUpdate(() => apply)), [])
 
   useEffect(() => {
     let active = true
@@ -187,9 +193,16 @@ export default function App() {
     setStatus('Tümü')
   }
 
+  function navigate(next: typeof tab) {
+    if (next === tab) return
+    scrollPositions.current[tab] = window.scrollY
+    setTab(next)
+    requestAnimationFrame(() => window.scrollTo(0, next === 'artdex' ? scrollPositions.current.artdex : 0))
+  }
+
   return (
     <>
-      <header className="header">
+      <header className="header" hidden={tab !== 'artdex'}>
         <div className="shell header-inner">
           <div className="brand">
             <img src={base + 'icons/artdex.svg'} alt="" width="42" height="42" />
@@ -210,7 +223,17 @@ export default function App() {
           </div>
         </div>
       </header>
-      <main className="shell">
+      <nav className="app-tabs" aria-label="Uygulama bölümleri">
+        <div>
+          <button type="button" aria-current={tab === 'artdex' ? 'page' : undefined} onClick={() => navigate('artdex')}>
+            <BookOpen size={19} aria-hidden="true" />ArtDex
+          </button>
+          <button type="button" aria-current={tab === 'tcg' ? 'page' : undefined} onClick={() => navigate('tcg')}>
+            <Layers3 size={19} aria-hidden="true" />TCG Koleksiyonum
+          </button>
+        </div>
+      </nav>
+      <main className="shell" hidden={tab !== 'artdex'}>
         {notice && <div className={`notice ${notice.error ? 'error' : ''}`}>
           <span role={notice.error ? 'alert' : 'status'}>{notice.text}</span>
           <button className="clear" type="button" aria-label="Bildirimi kapat" onClick={() => setNotice(undefined)}><X size={18} /></button>
@@ -270,7 +293,13 @@ export default function App() {
         </section>
         <footer>Pokémon verileri ve görselleri <a href="https://pokeapi.co/" target="_blank" rel="noreferrer">PokéAPI</a> üzerinden sağlanır.</footer>
       </main>
-      {offlineReady && !offlineDismissed && <div className="notice offline-notice">
+      {tab === 'tcg' && <Suspense fallback={<p className="shell tcg-muted" role="status">TCG koleksiyonu açılıyor…</p>}>
+        <TcgCollection onArtDexRestored={setOwned} />
+      </Suspense>}
+      {applyUpdate ? <div className="notice offline-notice">
+        <span role="status">Yeni sürüm hazır</span>
+        <button className="action primary" type="button" onClick={applyUpdate}>Güncelle</button>
+      </div> : offlineReady && !offlineDismissed && <div className="notice offline-notice">
         <span role="status">Çevrimdışı kullanıma hazır.</span>
         <button className="clear" type="button" aria-label="Çevrimdışı bildirimini kapat"
           onClick={() => setOfflineDismissed(true)}><X size={18} /></button>

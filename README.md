@@ -30,7 +30,7 @@ Yayının HTTPS adresini Safari’de açın. **Paylaş → Ana Ekrana Ekle** men
 
 ArtDex’i ana ekrandan ilk kez internet bağlantısıyla açın. **Çevrimdışı kullanıma hazır.** bildirimi, uygulama dosyalarının ve 1.025 görselin tamamı önbelleğe alındığında görünür. Ardından uygulamayı uçak modunda açıp arama yapabilir, görselleri görebilir ve koleksiyonunuzu düzenleyebilirsiniz.
 
-Bir sürüm güncellemesi hazırlandığında, açık ArtDex pencerelerini kapatıp uygulamayı yeniden açın. Güncellemeler sürümlü dosya önbelleklerini değiştirir. Koleksiyon ve tema tercihleri aynı adresteki yerel kayıtlardan yüklenir.
+Ana ekrandaki mevcut ArtDex kurulumunuz aynı adresten güncellenir. v1.0’dan v1.1’e ilk geçişte, güncelleme arka planda hazırlandıktan sonra uygulamayı ana ekrandan yeniden açın. Sonraki sürümler uygulama açıkken hazır olursa **Yeni sürüm hazır → Güncelle** ile yeni sürümü açabilirsiniz. Koleksiyon ve tema tercihleri aynı adresteki yerel kayıtlardan yüklenir.
 
 ## Production önizlemesi
 
@@ -47,6 +47,16 @@ Windows’ta terminalde gösterilen `/ARTDEX/` ile biten localhost adresini aç�
 - **Yedekle** bir ArtDex JSON dosyası oluşturur. Ana ekrandan açılan ArtDex, iPhone dosya paylaşımını destekliyorsa paylaşım menüsünde **Dosyalara Kaydet** ile **iPhone’umda** konumunu seçebilirsiniz. Safari’de dosyayı indirmelerden alın.
 - **Geri yükle** ile Dosyalar’dan bir JSON yedeği seçin. ArtDex dosyayı doğrular ve onayınızdan sonra mevcut koleksiyonun yerine yedeği kaydeder.
 - Koleksiyon ve seçilen tema tarayıcının yerel depolamasında saklanır. ArtDex, destekleyen tarayıcılarda ilk koleksiyon değişikliğinde kalıcı depolama izni ister. Yeni cihaz, adres veya ana ekran kurulumuna geçerken koleksiyonu JSON yedeğiyle taşıyabilirsiniz. [WebKit depolama davranışı](https://webkit.org/blog/14403/updates-to-storage-policy/)
+
+## TCG koleksiyonum · v1.1
+
+Alt menüdeki **TCG Koleksiyonum** bölümünde TCGdex kartlarını arayabilir ve 24’lü sayfalara göz atabilirsiniz. Görsele dokunmak o satırdaki kart kaydını işaretler veya kaldırır. **Ayrıntılar** ekranında dil, set, nadirlik, National Pokédex bilgisi, mevcut varyantlar ve adet kontrolleri bulunur. Set ilerlemesi aynı set numarasının varyantlarını bir kez sayar. Benzersiz kart sayısı dil ve varyantları ayrı sayar.
+
+**Manuel kart ekle**, kaynakta yer almayan kart ve baskıları kendi fotoğrafınızla kaydeder. Kartlar ve fotoğraflar cihazdaki ayrı `artdex-tcg` IndexedDB veritabanında tutulur. Kaydedilen kartlar internet bağlantısı olmadan açılabilir. Daha önce yüklenen katalog sorguları önbellekten açılır. Yeni katalog sorguları bağlantı gerektirir.
+
+ArtDex yedeği ana sayfadaki **Yedekle** ve **Geri yükle** düğmelerini kullanmaya devam eder. **TCG ve birleşik yedekler** bölümünden ayrı TCG veya her iki koleksiyonu içeren birleşik JSON hazırlanabilir. **Dosyayı kaydet** iPhone’da paylaşım menüsünü açabilir. TCG ve birleşik geri yükleme, farklı kayıtların birleşimini ve aynı TCG kartında yüksek olan adedi kullanır. Manuel fotoğraflar yedeğe dahildir. Kaynak görselleri URL olarak kaydedilir ve başka cihazda ilk kez bağlantıyla yüklenir.
+
+[Kart kaynakları, dil kapsamı ve set envanteri](docs/tcg-sources.md)
 
 ## PokéAPI verileri
 
