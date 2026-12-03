@@ -1,0 +1,35 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.npm-cache/
+.tools/
+artifacts/
+
+# Local settings, secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.local
+.npmrc
+.netrc
+.secrets/
+secrets/
+credentials.json
+secrets.json
+
+# Private collections and exports
+artdex-yedek*.json
+*backup*.json
+*yedek*.json
+*collection*.json
+backups/
+yedekler/
+personal/
+private/
+local-data/
